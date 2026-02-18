@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite" parallel = "tests" thread-count = "5">
+  <test thread-count="5" name="Test" parallel = "classes">
+    <classes>
+      <class name="Test.day1"/>
+      <class name ="Test.day2">
+      	<methods>
+      		<include name="class2"></include>
+      	</methods>
+      </class>
+    </classes>
+  </test> <!-- Test -->
+  
+  <test name="month"  parallel = "classes" thread-count = "5">
+  	<classes>
+  		<class name="Test.day3">
+  			<methods>
+  				<include name="class.*"></include>
+  			</methods>	  
+  		</class>
+  	</classes>
+  
+  </test>
+</suite> <!-- Suite -->
